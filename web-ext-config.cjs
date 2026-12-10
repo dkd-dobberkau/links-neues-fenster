@@ -16,6 +16,9 @@ module.exports = {
     "README.md",
     "icon.svg", // source for icons/*.png, not referenced by the manifest
     ".DS_Store",
+    ".env", // AMO API-Schlüssel, darf nie ins Paket
+    ".env.example",
+    ".gitignore",
   ],
   build: {
     overwriteDest: true,

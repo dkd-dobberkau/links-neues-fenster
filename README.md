@@ -55,11 +55,13 @@ Sie erscheint also nicht im Store, die `.xpi` wird selbst verteilt.
 
 1. API-Schlüssel unter
    https://addons.mozilla.org/developers/addon/api/key/ erzeugen.
-2. Als Umgebungsvariablen setzen (nicht ins Repo committen):
+2. `.env.example` nach `.env` kopieren und die Schlüssel eintragen:
    ```sh
-   export WEB_EXT_API_KEY="user:…"
-   export WEB_EXT_API_SECRET="…"
+   cp .env.example .env
    ```
+   `.env` ist per `.gitignore` vom Repo und per `web-ext-config.cjs` vom
+   Add-on-Paket ausgeschlossen. `npm run sign` lädt die Datei über
+   `node --env-file` (Node 20.6 oder neuer).
 3. Prüfen und signieren:
    ```sh
    npm run lint:ext

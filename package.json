@@ -7,7 +7,7 @@
     "lint:ext": "web-ext lint",
     "build": "web-ext build",
     "start:firefox": "web-ext run",
-    "sign": "web-ext sign --channel=unlisted"
+    "sign": "node --env-file=.env node_modules/web-ext/bin/web-ext.js sign --channel=unlisted"
   },
   "devDependencies": {
     "web-ext": "^10.6.0"
