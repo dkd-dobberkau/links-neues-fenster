@@ -6,6 +6,8 @@ module.exports = {
     // Bare names drop the directory entry itself, `/**` drops its contents.
     "node_modules",
     "node_modules/**",
+    "test",
+    "test/**",
     ".claude",
     ".claude/**",
     "web-ext-artifacts",

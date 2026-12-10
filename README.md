@@ -10,8 +10,12 @@ normalen Linkklick in einem **neuen Fenster** oder **neuen Tab** öffnet.
 - Klick auf das Toolbar-Symbol schaltet die aktuelle Domain an oder aus.
   Ist sie aktiv, zeigt das Symbol ein grünes **ON**-Badge.
 - Nur der normale Linksklick wird umgeleitet. Strg/Cmd/Shift/Alt-Klick,
-  Mittelklick, Download-Links und reine Anker-Sprünge auf derselben Seite
-  verhalten sich wie gewohnt.
+  Mittelklick, Download-Links und Sprünge auf derselben Seite (auch
+  `href="#"`, z. B. Menü-Aufklapper) verhalten sich wie gewohnt.
+- Die Seite reagiert zuerst: Behandelt sie den Klick selbst per
+  JavaScript (Menüs, Overlays, Filter), leitet die Erweiterung nicht um.
+- Seiten, die die Erweiterung selbst geöffnet hat, bleiben unberührt.
+  Klicks dort öffnen also keine weiteren Fenster oder Tabs.
 - Keine Netzwerkzugriffe, keine Datenerhebung. Die Domainliste liegt nur
   lokal in `browser.storage.local`.
 
@@ -40,6 +44,12 @@ oder über `about:addons` → Zahnrad → **Add-on aus Datei installieren…**.
 3. `manifest.json` aus diesem Ordner auswählen
 
 Temporär geladene Add-ons verschwinden beim Neustart von Firefox.
+
+Tests (vitest + jsdom):
+
+```sh
+npm test
+```
 
 Alternativ in einem frischen Profil starten:
 
@@ -80,6 +90,7 @@ Vor jeder neuen Signierung die `version` in `manifest.json` und
 | `background.js` | Toolbar-Klick, Badge, öffnet neue Fenster/Tabs |
 | `content.js` | fängt Linkklicks auf aktiven Domains ab |
 | `options.html` / `options.js` | Einstellungsseite |
+| `test/` | Tests für Content-Script und Hintergrundskript |
 | `icon.svg` | Quelle für `icons/*.png` |
 
 Icons neu erzeugen:

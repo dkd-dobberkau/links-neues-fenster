@@ -43,17 +43,53 @@ browser.action.onClicked.addListener(async (tab) => {
   await browser.storage.local.set({ domains });
 });
 
-// Content-Script bittet darum, eine URL in einem neuen Fenster zu öffnen
+// Tabs, die die Erweiterung selbst geöffnet hat. Dort bleibt sie inaktiv,
+// sonst würde jeder Klick auf der geöffneten Seite (gleiche Domain) wieder
+// ein neues Fenster öffnen. storage.session übersteht Neustarts des
+// Hintergrundskripts und wird beim Beenden von Firefox geleert.
+async function getOpenedTabs() {
+  const { openedTabs = [] } = await browser.storage.session.get("openedTabs");
+  return openedTabs;
+}
+
+async function rememberOpenedTab(tabId) {
+  if (tabId === undefined) return;
+  const openedTabs = await getOpenedTabs();
+  await browser.storage.session.set({ openedTabs: [...openedTabs, tabId] });
+}
+
+async function openUrl(url, sender) {
+  const { mode = "window" } = await browser.storage.local.get("mode");
+  if (mode === "tab") {
+    const tab = await browser.tabs.create({
+      url,
+      openerTabId: sender.tab ? sender.tab.id : undefined,
+    });
+    await rememberOpenedTab(tab.id);
+    return;
+  }
+  const win = await browser.windows.create({ url });
+  const tabs = win.tabs && win.tabs.length ? win.tabs : await browser.tabs.query({ windowId: win.id });
+  await rememberOpenedTab(tabs[0] ? tabs[0].id : undefined);
+}
+
 browser.runtime.onMessage.addListener(async (msg, sender) => {
-  if (msg && msg.type === "open-in-new-window" && hostOf(msg.url)) {
-    const { mode = "window" } = await browser.storage.local.get("mode");
-    if (mode === "tab") {
-      return browser.tabs.create({
-        url: msg.url,
-        openerTabId: sender.tab ? sender.tab.id : undefined,
-      });
-    }
-    return browser.windows.create({ url: msg.url });
+  if (!msg) return;
+  // Content-Script bittet darum, eine URL in einem neuen Fenster/Tab zu öffnen
+  if (msg.type === "open-in-new-window" && hostOf(msg.url)) {
+    return openUrl(msg.url, sender);
+  }
+  // Content-Script fragt, ob sein Tab von der Erweiterung geöffnet wurde
+  if (msg.type === "is-opened-by-extension") {
+    const tabId = sender.tab ? sender.tab.id : undefined;
+    return (await getOpenedTabs()).includes(tabId);
+  }
+});
+
+browser.tabs.onRemoved.addListener(async (tabId) => {
+  const openedTabs = await getOpenedTabs();
+  if (openedTabs.includes(tabId)) {
+    await browser.storage.session.set({ openedTabs: openedTabs.filter((id) => id !== tabId) });
   }
 });
 
