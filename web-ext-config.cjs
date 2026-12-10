@@ -14,6 +14,8 @@ module.exports = {
     "package-lock.json",
     "web-ext-config.cjs",
     "README.md",
+    "CHANGELOG.md",
+    ".amo-upload-uuid",
     "LICENSE",
     "icon.svg", // source for icons/*.png, not referenced by the manifest
     ".DS_Store",

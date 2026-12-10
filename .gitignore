@@ -16,3 +16,6 @@ web-ext-artifacts/
 
 # Playwright MCP temp
 .playwright-mcp/
+
+# web-ext sign Upload-Tracking
+.amo-upload-uuid
