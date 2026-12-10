@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build / packaging output
+*.zip
+*.xpi
+web-ext-artifacts/
+
+# Secrets (AMO API-Schlüssel)
+.env
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Playwright MCP temp
+.playwright-mcp/

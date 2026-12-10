@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Links in neuem Fenster/Tab – Einstellungen</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; max-width: 540px; margin: 2rem auto; }
+    textarea { width: 100%; height: 12rem; font-family: monospace; }
+    fieldset { margin: 1rem 0; }
+    button { margin-top: .5rem; padding: .4rem 1rem; }
+    #status { margin-left: .75rem; color: #2e7d32; }
+  </style>
+</head>
+<body>
+  <h1>Links in neuem Fenster/Tab</h1>
+  <p>Eine Domain pro Zeile (z. B. <code>example.com</code>). Subdomains sind automatisch eingeschlossen.
+     Alternativ das Toolbar-Icon auf der jeweiligen Seite anklicken.</p>
+  <textarea id="domains" spellcheck="false"></textarea>
+  <fieldset>
+    <legend>Links öffnen in</legend>
+    <label><input type="radio" name="mode" value="window"> Neuem Fenster</label><br>
+    <label><input type="radio" name="mode" value="tab"> Neuem Tab</label>
+  </fieldset>
+  <button id="save">Speichern</button><span id="status"></span>
+  <script src="options.js"></script>
+</body>
+</html>

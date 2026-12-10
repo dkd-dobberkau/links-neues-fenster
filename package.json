@@ -1,0 +1,15 @@
+{
+  "name": "links-neues-fenster",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Öffnet auf ausgewählten Domains alle Links in einem neuen Fenster oder Tab.",
+  "scripts": {
+    "lint:ext": "web-ext lint",
+    "build": "web-ext build",
+    "start:firefox": "web-ext run",
+    "sign": "web-ext sign --channel=unlisted"
+  },
+  "devDependencies": {
+    "web-ext": "^10.6.0"
+  }
+}
