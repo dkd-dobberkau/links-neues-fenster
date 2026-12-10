@@ -14,6 +14,7 @@ module.exports = {
     "package-lock.json",
     "web-ext-config.cjs",
     "README.md",
+    "LICENSE",
     "icon.svg", // source for icons/*.png, not referenced by the manifest
     ".DS_Store",
     ".env", // AMO API-Schlüssel, darf nie ins Paket

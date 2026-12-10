@@ -87,3 +87,7 @@ Icons neu erzeugen:
 ```sh
 for s in 16 32 48 128; do rsvg-convert -w $s -h $s icon.svg -o icons/icon-$s.png; done
 ```
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
